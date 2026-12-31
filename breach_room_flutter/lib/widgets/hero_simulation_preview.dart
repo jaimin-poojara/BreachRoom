@@ -72,8 +72,8 @@ class _HeroSimulationPreviewState extends State<HeroSimulationPreview>
       label: 'SOC ENDPOINTS',
       hostId: 'WS-SOC-04',
       x: -0.92,
-      y: 0.76,
-      z: -0.48,
+      y: 0.62,
+      z: -0.44,
       radius: 14,
       summary:
           'Connected responder consoles coordinating live mitigations over Serverpod streams.',
@@ -93,9 +93,9 @@ class _HeroSimulationPreviewState extends State<HeroSimulationPreview>
       id: 'database',
       label: 'DATA VAULT',
       hostId: 'PG-DATA-06',
-      x: 1.12,
-      y: 0.70,
-      z: 0.42,
+      x: 1.08,
+      y: 0.56,
+      z: 0.38,
       radius: 17,
       summary:
           'Core PostgreSQL replica. Targeted in Wave 2 SQL injection exfiltration & outbound C2 tunnel.',
@@ -151,8 +151,8 @@ class _HeroSimulationPreviewState extends State<HeroSimulationPreview>
     final sinX = math.sin(_currentPitch);
 
     const focal = 4.2;
-    final scaleBase = math.min(size.width, size.height) * 0.56;
-    final center = Offset(size.width * 0.50, size.height * 0.47);
+    final scaleBase = math.min(size.width, size.height) * 0.43;
+    final center = Offset(size.width * 0.50, size.height * 0.42);
 
     final projected = <_ProjectedNode>[];
     for (final node in _nodes) {
@@ -349,73 +349,75 @@ class _HeroSimulationPreviewState extends State<HeroSimulationPreview>
                         setState(() => _selectedNodeId = hit);
                       }
                     },
-                    child: Stack(
-                      children: [
-                        Positioned.fill(
-                          child: RepaintBoundary(
-                            child: CustomPaint(
-                              painter: _Hero3DTopologyPainter(
-                                projected: projected,
-                                edges: _edges,
-                                phase: _phase,
-                                yaw: _currentYaw,
-                                pitch: _currentPitch,
-                                waveSpec: waveSpec,
-                                selectedNodeId: _selectedNodeId,
-                                hoveredNodeId: _hoveredNodeId,
+                    child: ClipRect(
+                      child: Stack(
+                        children: [
+                          Positioned.fill(
+                            child: RepaintBoundary(
+                              child: CustomPaint(
+                                painter: _Hero3DTopologyPainter(
+                                  projected: projected,
+                                  edges: _edges,
+                                  phase: _phase,
+                                  yaw: _currentYaw,
+                                  pitch: _currentPitch,
+                                  waveSpec: waveSpec,
+                                  selectedNodeId: _selectedNodeId,
+                                  hoveredNodeId: _hoveredNodeId,
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                        if (hoveredProj != null)
-                          Positioned(
-                            left: (hoveredProj.screen.dx - 75).clamp(
-                              8.0,
-                              math.max(8.0, _canvasSize.width - 170),
-                            ),
-                            top: math.max(8.0, hoveredProj.screen.dy - 46),
-                            child: IgnorePointer(
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 6,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: BreachTheme.elevatedSurface,
-                                  borderRadius: BorderRadius.circular(8),
-                                  border: Border.all(
-                                    color: BreachTheme.cyan.withValues(
-                                      alpha: 0.7,
+                          if (hoveredProj != null)
+                            Positioned(
+                              left: (hoveredProj.screen.dx - 75).clamp(
+                                8.0,
+                                math.max(8.0, _canvasSize.width - 170),
+                              ),
+                              top: math.max(8.0, hoveredProj.screen.dy - 46),
+                              child: IgnorePointer(
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                    vertical: 6,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: BreachTheme.elevatedSurface,
+                                    borderRadius: BorderRadius.circular(8),
+                                    border: Border.all(
+                                      color: BreachTheme.cyan.withValues(
+                                        alpha: 0.7,
+                                      ),
+                                    ),
+                                  ),
+                                  child: Text(
+                                    '${hoveredProj.node.hostId} • ${hoveredProj.node.label}',
+                                    style: BreachTheme.mono(
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w700,
+                                      color: BreachTheme.textPrimary,
                                     ),
                                   ),
                                 ),
-                                child: Text(
-                                  '${hoveredProj.node.hostId} • ${hoveredProj.node.label}',
-                                  style: BreachTheme.mono(
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.w700,
-                                    color: BreachTheme.textPrimary,
-                                  ),
+                              ),
+                            ),
+                          Positioned(
+                            left: 12,
+                            bottom: 10,
+                            child: IgnorePointer(
+                              child: Text(
+                                _pointerLocal == null
+                                    ? 'MOVE CURSOR FOR PARALLAX • CLICK NODES TO INSPECT'
+                                    : 'INTERACTIVE 3D DEPTH VIEW',
+                                style: BreachTheme.mono(
+                                  fontSize: 9,
+                                  color: BreachTheme.textMuted,
                                 ),
                               ),
                             ),
                           ),
-                        Positioned(
-                          left: 12,
-                          bottom: 10,
-                          child: IgnorePointer(
-                            child: Text(
-                              _pointerLocal == null
-                                  ? 'MOVE CURSOR FOR PARALLAX • CLICK NODES TO INSPECT'
-                                  : 'INTERACTIVE 3D DEPTH VIEW',
-                              style: BreachTheme.mono(
-                                fontSize: 9,
-                                color: BreachTheme.textMuted,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ),
                 );
@@ -802,8 +804,8 @@ class _Hero3DTopologyPainter extends CustomPainter {
     final cosX = math.cos(pitch);
     final sinX = math.sin(pitch);
     const focal = 4.2;
-    final scaleBase = math.min(size.width, size.height) * 0.56;
-    final center = Offset(size.width * 0.50, size.height * 0.47);
+    final scaleBase = math.min(size.width, size.height) * 0.43;
+    final center = Offset(size.width * 0.50, size.height * 0.42);
 
     Offset proj(double x, double y, double z) {
       final x1 = x * cosY - z * sinY;

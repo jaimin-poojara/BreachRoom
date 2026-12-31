@@ -4,7 +4,7 @@ This is the starting point for your Serverpod server.
 
 Start your server by running:
 
-    cd breach_room
+    cd breach_room_server
     serverpod start
 
 Press `Q` to stop the server and quit.
