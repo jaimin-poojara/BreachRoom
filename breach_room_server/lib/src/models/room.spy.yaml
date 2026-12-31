@@ -1,0 +1,11 @@
+class: Room
+table: rooms
+fields:
+  code: String, unique
+  hostToken: String
+  status: String, default='waiting'
+  currentWave: int, default=0
+  systemHealth: int, default=100
+  containmentScore: int, default=0
+  outcome: String?
+  createdAt: DateTime, default=now

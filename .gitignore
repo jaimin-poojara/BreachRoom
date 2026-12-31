@@ -1,0 +1,35 @@
+# Files and directories created by pub
+.dart_tool/
+.packages
+
+# Pubspec overrides
+pubspec_overrides.yaml
+
+# Local environment & secrets
+.env
+.env.*
+!.env.example
+
+# OS & temporary logs/databases
+.DS_Store
+Thumbs.db
+*.log
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.sql.gz
+
+# Agents & local tool config
+.dart_skills/
+.agents/
+.claude/
+.gemini/
+.cursor/
+.vscode/mcp.json
+.codex/
+.mcp.json
+.config/
+
+# Serverpod Cloud CLI state
+.scloud/

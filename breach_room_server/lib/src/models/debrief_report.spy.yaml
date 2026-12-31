@@ -1,0 +1,7 @@
+class: DebriefReport
+fields:
+  room: Room
+  participants: List<Participant>
+  mvpParticipant: Participant?
+  timeline: List<ActionLog>
+  totalMitigated: int

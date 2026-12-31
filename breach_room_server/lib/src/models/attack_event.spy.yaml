@@ -1,0 +1,19 @@
+class: AttackEvent
+table: attack_events
+fields:
+  roomId: int
+  waveNumber: int
+  targetNode: String
+  attackType: String
+  title: String
+  description: String
+  requiredRole: String
+  actionLabel: String
+  dependencyEventId: int?
+  severity: int
+  status: String, default='active'
+  createdAt: DateTime, default=now
+  resolvedAt: DateTime?
+indexes:
+  attack_events_room_id_idx:
+    fields: roomId

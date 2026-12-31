@@ -1,0 +1,6 @@
+class: RoomSnapshot
+fields:
+  room: Room
+  participants: List<Participant>
+  attackEvents: List<AttackEvent>
+  recentLogs: List<ActionLog>

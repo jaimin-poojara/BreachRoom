@@ -1,0 +1,15 @@
+class: ActionLog
+table: action_logs
+fields:
+  roomId: int
+  participantId: int
+  participantName: String
+  role: String
+  attackEventId: int
+  actionName: String
+  success: bool
+  message: String
+  timestamp: DateTime, default=now
+indexes:
+  action_logs_room_id_idx:
+    fields: roomId

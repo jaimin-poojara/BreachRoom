@@ -1,0 +1,4 @@
+exception: BreachRoomException
+fields:
+  message: String
+  code: String?
